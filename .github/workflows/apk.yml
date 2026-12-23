@@ -1,0 +1,27 @@
+name: apk
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android" }
+      - uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r27c
+          link-to-sdk: true
+      - run: echo "NDK_HOME=${{ steps.ndk.outputs.ndk-path }}" >> "$GITHUB_ENV"
+      - run: npm install
+      - run: npm run tauri android init
+      - run: npm run tauri icon icon.svg
+      - run: npm run tauri android build -- --apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tasks-apk
+          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk

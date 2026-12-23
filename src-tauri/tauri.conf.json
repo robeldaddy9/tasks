@@ -1,0 +1,11 @@
+{
+  "productName": "tasks",
+  "version": "1.0.0",
+  "identifier": "com.example.tasks",
+  "build": { "frontendDist": "../src" },
+  "app": { "windows": [{ "title": "Tasks", "width": 480, "height": 700 }] },
+  "bundle": {
+    "active": true,
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"]
+  }
+}
